@@ -4,9 +4,11 @@
 
 using BinOp = std::function<int(int, int)>;
 
+/// Стратегии реализации бинарной операции
 BinOp Add() { return [](int x, int y){ return x + y; }; }
 BinOp Div() { return [](int x, int y) { return x / y; }; }
 
+/// Декоратор безопасного деления
 BinOp SafeDiv(const BinOp& op) {
   return [op](int x, int y) {
     if (y == 0) {
@@ -16,18 +18,23 @@ BinOp SafeDiv(const BinOp& op) {
   };
 }
 
+/// Общий метод использования
+void Run(const BinOp& op, int x, int y) {
+  std::cout << op(x, y) << '\n';
+}
+
 int main() {
   BinOp add = Add();
   BinOp div = Div();
   BinOp safe_div = SafeDiv(div);
-  std::cout << add(2, 3) << '\n';
-  std::cout << div(10, 5) << '\n';
-  std::cout << safe_div(10, 1) << '\n';
+  Run(add, 2, 3);
+  Run(div, 10, 5);
+  Run(safe_div, 10, 2);
 
-  // div(10, 0) - деление на 0 это UB, оно не выбрасывает ошибку - небезопасно
+  // div(10, 0) - деление на ноль это UB, оно не выбрасывает ошибку - небезопасно
 
   try {
-    std::cout << safe_div (10, 0) << '\n';
+    Run(safe_div, 10, 0);
   } catch (const std::exception& e) {         /// ловим и корректно обрабатываем ошибку
     std::cout << e.what() << '\n';
   }
