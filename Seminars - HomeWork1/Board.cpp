@@ -34,6 +34,7 @@ void Board::Flag(int r, int c) {
   if (cell.opened) {
     throw CommandError("Cell has been opened");
   }
+  flagged_ += cell.flagged ? -1 : 1;
   cell.flagged = !grid_[r][c].flagged;
 }
 

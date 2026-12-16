@@ -16,6 +16,8 @@ public:
 
   bool CheckWin();
 
+  int GetFlagged() const { return flagged_; }
+
 private:
   struct Cell {
     bool mine = false;
@@ -29,6 +31,7 @@ private:
   int mines_;
 
   int opened_ = 0;
+  int flagged_ = 0;
   std::vector<std::vector<Cell> > grid_;
 
   void Update(int r, int c);
